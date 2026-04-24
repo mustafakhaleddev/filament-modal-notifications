@@ -12,6 +12,11 @@
 
 <div
     x-data="{}"
+    x-init="
+        if ($wire.openId) {
+            $nextTick(() => $dispatch('open-modal', { id: @js($modalId) }));
+        }
+    "
     x-on:modal-closed.window="if ($event.detail?.id === @js($modalId)) $wire.dismiss()"
 >
     <x-filament::modal
